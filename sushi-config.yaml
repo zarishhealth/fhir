@@ -1,0 +1,27 @@
+# The Implementation Guide: https://zarishhealth.github.io/fhir
+#
+# SUSHI reads this file and the FSH under input/fsh/ (F-01 to F-05), and writes the
+# generated resources and the ImplementationGuide resource into input/.
+
+id: zarishhealth.fhir
+canonical: https://zarishhealth.github.io/fhir
+name: ZarishHealthFHIR
+title: ZarishHealth FHIR Implementation Guide
+description: >-
+  FHIR R5 profiles, code systems, value sets and identifier systems used by the
+  ZarishHealth platform: registration, service delivery, referrals and camp
+  geography. The canonical base is permanent.
+status: draft
+version: 0.1.0
+fhirVersion: 5.0.0
+copyrightYear: 2026+
+releaseLabel: ci-build
+license: CC-BY-4.0
+publisher:
+  name: ZarishHealth maintainers
+  url: https://zarishhealth.github.io/
+dependencies:
+  hl7.fhir.r5.core: 5.0.0
+pages:
+  index.md:
+    title: Home
