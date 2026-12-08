@@ -55,13 +55,23 @@ for check in $checks; do
     # under input/fsh/ arrives with tasks F-01 to F-05.
     if [ -z "$(find input/fsh -name '*.fsh' -print -quit 2>/dev/null)" ]; then
       skip sushi "no FSH under input/fsh yet (tasks F-01 to F-05)"
-    elif ! command -v sushi >/dev/null 2>&1; then
-      skip sushi "sushi is not installed (npm install -g fsh-sushi)"
-    elif sushi . -o fsh-generated; then
-      # `fsh-generated/` is gitignored; nothing generated is ever committed.
-      pass sushi
     else
-      fail sushi
+      sushi_version="3.21.1"
+      if command -v sushi >/dev/null 2>&1; then
+        sushi_command="sushi"
+      elif command -v npx >/dev/null 2>&1; then
+        sushi_command="npx --yes fsh-sushi@$sushi_version"
+      else
+        skip sushi "neither sushi nor npx is installed"
+        continue
+      fi
+      # shellcheck disable=SC2086
+      if $sushi_command . -o fsh-generated; then
+        # `fsh-generated/` is gitignored; nothing generated is ever committed.
+        pass sushi
+      else
+        fail sushi
+      fi
     fi
     ;;
   naming)

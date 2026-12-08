@@ -22,7 +22,7 @@ cd "$root"
 
 # Pinned so a build is reproducible. SUSHI is published on npm as `fsh-sushi`;
 # the publisher release ships `publisher.jar` and its `.asc` signature.
-sushi_version="3.21.0"
+sushi_version="3.21.1"
 publisher_version="3.0.1"
 publisher_sha256="2862e5455d6023f7b4b17642341d04f4fee5199daa140ceb2e01c1e75ab27ecc"
 
@@ -48,9 +48,9 @@ for step in $steps; do
       echo "sushi: neither sushi nor npx is installed" >&2
       exit 1
     fi
-    echo "==> SUSHI $sushi_version -> input/"
+    echo "==> SUSHI $sushi_version -> fsh-generated/"
     # shellcheck disable=SC2086
-    $sushi . -o input
+    $sushi . -o fsh-generated
     ;;
   publisher)
     if ! command -v java >/dev/null 2>&1; then
