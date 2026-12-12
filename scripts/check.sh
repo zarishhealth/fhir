@@ -68,6 +68,7 @@ for check in $checks; do
       # shellcheck disable=SC2086
       if $sushi_command . -o fsh-generated; then
         # `fsh-generated/` is gitignored; nothing generated is ever committed.
+        rm -rf fsh-generated
         pass sushi
       else
         fail sushi

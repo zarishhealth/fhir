@@ -1,21 +1,19 @@
 # ZarishHealth FHIR Implementation Guide
 
-This Implementation Guide holds the FHIR R5 profiles, code systems, value sets and
-identifier systems that the ZarishHealth platform uses: registering a patient,
-delivering a service, referring on, and recording where the work happened.
+This Implementation Guide defines the FHIR R5 contracts for the approved synthetic patient workflow. It contains profiles for `Patient`, `Encounter`, and `ServiceRequest`, four local identifier `NamingSystem` instances, and synthetic examples.
 
-The canonical base is <https://zarishhealth.github.io/fhir> and it is permanent.
+The canonical base is <https://zarishhealth.github.io/fhir> and is permanent. All examples are synthetic. No real patient data, geography, terminology dataset, or deployment identity is included.
 
-Everything in this repository is synthetic. No real patient data is stored here.
+## Profiles
 
-## Contents
+- `ZarishPatient` requires at least one local identifier and keeps the technical UUIDv7 resource ID separate from local identifiers.
+- `ZarishEncounter` references `ZarishPatient` and represents the first workflow's encounter record.
+- `ZarishServiceRequest` references `ZarishPatient` and represents a referral or service request without introducing the obsolete `ReferralRequest` resource.
 
-The artefacts are written in FHIR Shorthand under `input/fsh/`:
+## Identifier systems
 
-| Folder | What it holds |
-| --- | --- |
-| `profiles/` | `zarish-patient`, `zarish-encounter`, `zarish-service-request-referral`, `zarish-location-camp` |
-| `code-systems/` | `service`, `origin-category`, `registration-category`, `administrative-division`, `camp-block` |
-| `value-sets/` | Relationship types, gender and languages |
-| `naming-systems/` | The four platform identifier systems |
-| `extensions/` | Platform extensions |
+The guide defines synthetic-only URI systems for FCN, MRN, ProGress ID, and Shelter Number. These URI systems are schema-defined contract identifiers. They are not populated geography or identity datasets.
+
+## Examples
+
+The examples use unmistakable `SYNTHETIC` values and UUIDv7-shaped technical IDs. They are fixtures for validation and conformance work, not production records.
